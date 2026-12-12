@@ -1,53 +1,55 @@
 import { TeamMember } from './TeamMember';
 
-const dummy = 'images/teamPhotos/dummy.jpg';
+// All 2026 photos live in public/images/teamPhotos/2026/
+const tp = 'images/teamPhotos/2026';
+const dummy = 'images/teamPhotos/dummy.jpg'; // placeholder for missing photos
 
-// steer photos
-const amy = 'images/steer/amy.png';
-const nathan = 'images/steer/nathan.png';
-const emily = 'images/steer/emily.png';
-const meenal = 'images/steer/meenal.png';
-const noyal = 'images/steer/noyal.png';
-const iris = 'images/steer/iris.png';
-const jessica = 'images/steer/jessica.png';
-const harish = 'images/steer/harish.png';
+// steer
+const amy = `${tp}/amy.png`;
+const nathan = `${tp}/nathan.png`;
+const emily = `${tp}/emily.png`;
+const meenal = `${tp}/meenal.png`;
+const noyal = `${tp}/noyal.png`;
+const iris = `${tp}/iris.png`;
+const jessica = `${tp}/jessica.png`;
+const harish = `${tp}/harish.png`;
 
 // socials
-const aditya = 'images/steer/aditya.png';
-const allison = 'images/steer/allison.png';
+const aditya = `${tp}/aditya.png`;
+const allison = `${tp}/allison.png`;
 
 // rnd
-const tharshan = 'images/steer/tharshan.png';
-const ethank = 'images/steer/ethank.png';
+const tharshan = `${tp}/tharshan.png`;
+const ethank = `${tp}/ethank.png`;
 
 // it
-const piyush = 'images/steer/piyush.png';
-const ethan = 'images/steer/ethan.png';
+const piyush = `${tp}/piyush.png`;
+const ethan = `${tp}/ethan.png`;
 
 // p2p
-const martin = 'images/steer/martin.png';
-const chahek = 'images/steer/chahek.png';
+const martin = `${tp}/martin.png`;
+const chahek = `${tp}/chahek.png`;
 
 // hr
-const tej = 'images/steer/tej.png';
-const nikhil = 'images/steer/nikhil.png';
-const anushka = 'images/steer/anushka.png';
+const tej = `${tp}/tej.png`;
+const nikhil = `${tp}/nikhil.png`;
+const anushka = `${tp}/anushka.png`;
 
 // spons
-const hemansh = 'images/steer/hemansh.png';
+const hemansh = `${tp}/hemansh.png`;
 
 // careers
-const henry = 'images/steer/henry.png';
-const samaira = 'images/steer/samaira.png';
+const henry = `${tp}/henry.png`;
+const samaira = `${tp}/samaira.png`;
 
 // marketing
-const kate = 'images/steer/kate.png';
-const arthi = 'images/steer/arthi.png';
-const riddhi = 'images/steer/riddhi.png';
+const kate = `${tp}/kate.png`;
+const arthi = `${tp}/arthi.png`;
+const riddhi = `${tp}/riddhi.png`;
 
 // prockets
-const felix = 'images/steer/felix.png';
-const guntas = 'images/steer/guntas.png';
+const felix = `${tp}/felix.png`;
+const guntas = `${tp}/guntas.png`;
 
 export function Team2026() {
   return (

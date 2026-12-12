@@ -1,14 +1,23 @@
-//Importing this way so vite bundle it up for deployment
 import { Team2025 } from '@src/components/team/Team2025';
 import { Team2026 } from '@src/components/team/Team2026';
+import { Team2027 } from '@src/components/team/Team2027';
 import useDocumentTitle from '@src/hooks/use-document-title';
 
-import { useState } from 'react';
+import { type ComponentType, useState } from 'react';
 
 const teamPhoto = 'images/teamPhotos/2026/dirs_subbies.png';
 
+// To add a new year: create TeamYYYY.tsx and add it here (newest first).
+const teams: Record<string, ComponentType> = {
+  '2027': Team2027,
+  '2026': Team2026,
+  '2025': Team2025,
+};
+const years = Object.keys(teams).sort().reverse();
+
 export default function OurTeam() {
-  const [selectedTeamYear, setSelectedTeamYear] = useState('2026');
+  const [selectedTeamYear, setSelectedTeamYear] = useState(years[0]);
+  const SelectedTeam = teams[selectedTeamYear];
 
   useDocumentTitle('Our Team | Enactus UNSW');
 
@@ -41,41 +50,26 @@ export default function OurTeam() {
           justifyContent: 'center',
         }}
       >
-        <button
-          onClick={() => setSelectedTeamYear('2026')}
-          style={{
-            backgroundColor:
-              selectedTeamYear === '2026' ? '#FFC107' : 'transparent',
-            color: '#000',
-            border: '2px solid #FFC107',
-            borderRadius: '9999px',
-            padding: '0.6rem 2rem',
-            fontWeight: 'bold',
-            fontSize: '1rem',
-            cursor: 'pointer',
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-          }}
-        >
-          2026
-        </button>
-
-        <button
-          onClick={() => setSelectedTeamYear('2025')}
-          style={{
-            backgroundColor:
-              selectedTeamYear === '2025' ? '#FFC107' : 'transparent',
-            color: '#000',
-            border: '2px solid #FFC107',
-            borderRadius: '9999px',
-            padding: '0.6rem 2rem',
-            fontWeight: 'bold',
-            fontSize: '1rem',
-            cursor: 'pointer',
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-          }}
-        >
-          2025
-        </button>
+        {years.map((year) => (
+          <button
+            key={year}
+            onClick={() => setSelectedTeamYear(year)}
+            style={{
+              backgroundColor:
+                selectedTeamYear === year ? '#FFC107' : 'transparent',
+              color: '#000',
+              border: '2px solid #FFC107',
+              borderRadius: '9999px',
+              padding: '0.6rem 2rem',
+              fontWeight: 'bold',
+              fontSize: '1rem',
+              cursor: 'pointer',
+              boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            }}
+          >
+            {year}
+          </button>
+        ))}
       </div>
 
       {/* dashed section seperator line */}
@@ -91,7 +85,7 @@ export default function OurTeam() {
         }}
       />
 
-      {selectedTeamYear === '2026' ? <Team2026 /> : <Team2025 />}
+      <SelectedTeam />
     </div>
   );
 }
