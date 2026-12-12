@@ -1,6 +1,9 @@
 import { TeamMember } from './TeamMember';
 
-const tp = '/images/teamPhotos';
+// All 2025 photos live in public/images/teamPhotos/2025/
+const tp = 'images/teamPhotos/2025';
+const dummy = 'images/teamPhotos/dummy.jpg'; // placeholder for missing photos
+
 const amrutha = `${tp}/amrutha.jpg`;
 const benjamin = `${tp}/benjamin.jpg`;
 const sehej = `${tp}/sehej.jpg`;
@@ -25,7 +28,6 @@ const henry = `${tp}/henry.jpg`;
 const jessica = `${tp}/jessica.jpg`;
 const zainab = `${tp}/zainab.jpg`;
 const maanya = `${tp}/maanya.jpg`;
-const dummy = `${tp}/dummy.jpg`;
 
 export function Team2025() {
   return (

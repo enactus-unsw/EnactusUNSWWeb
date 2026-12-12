@@ -1,4 +1,3 @@
-//Importing this way so vite bundle it up for deployment
 import { Team2025 } from '@src/components/team/Team2025';
 import { Team2026 } from '@src/components/team/Team2026';
 import useDocumentTitle from '@src/hooks/use-document-title';
